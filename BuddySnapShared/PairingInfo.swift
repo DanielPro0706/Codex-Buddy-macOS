@@ -9,11 +9,11 @@ nonisolated enum PairingError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .invalidLink: return "配对二维码无效，请重新扫描 Mac 上的二维码。"
-        case .invalidKey: return "配对密钥无效。"
-        case .oldVersion: return "旧版局域网配对已停止使用，请重新扫描 Mac 上的新版配对二维码。"
+        case .invalidLink: return String(localized: "配对二维码无效，请重新扫描 Mac 上的二维码。")
+        case .invalidKey: return String(localized: "配对密钥无效。")
+        case .oldVersion: return String(localized: "旧版局域网配对已停止使用，请重新扫描 Mac 上的新版配对二维码。")
         case .keychain(let status):
-            return "无法访问配对钥匙串（\(status)）。"
+            return String(localized: "无法访问配对钥匙串（\(status)）。")
         }
     }
 }

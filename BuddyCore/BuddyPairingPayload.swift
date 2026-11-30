@@ -12,7 +12,7 @@ nonisolated struct BuddyPairingPayload: Equatable {
         guard !isUnified else { return nil }
         let feature = limits != nil ? "Limits" : "SnapInsert"
         let missing = limits != nil ? "SnapInsert" : "Limits"
-        return "这是旧版 \(feature) 配对信息，只连接该功能。请扫描 Mac 上新版 Codex Buddy 的统一二维码，补齐 \(missing) 配对。"
+        return String(localized: "这是旧版 \(feature) 配对信息，只连接该功能。请扫描 Mac 上新版 Codex Buddy 的统一二维码，补齐 \(missing) 配对。")
     }
 
     init(urlString: String) throws {
@@ -125,8 +125,8 @@ nonisolated struct BuddyPairingPayload: Equatable {
         case invalidPayload, invalidLimits
         var errorDescription: String? {
             switch self {
-            case .invalidPayload: "无法识别配对信息。请重新扫描 Mac 上 Codex Buddy 的统一二维码。"
-            case .invalidLimits: "Limits 配对信息无效。请使用不含账号、查询参数或路径的 HTTP(S) Mac 地址及有效访问令牌。"
+            case .invalidPayload: String(localized: "无法识别配对信息。请重新扫描 Mac 上 Codex Buddy 的统一二维码。")
+            case .invalidLimits: String(localized: "Limits 配对信息无效。请使用不含账号、查询参数或路径的 HTTP(S) Mac 地址及有效访问令牌。")
             }
         }
     }

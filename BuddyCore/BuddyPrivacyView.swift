@@ -12,14 +12,14 @@ struct BuddyPrivacyView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: BuddyStyle.contentSpacing) {
                 VStack(alignment: .leading, spacing: 20) {
-                    item("额度同步", icon: "gauge.with.dots.needle.67percent",
-                         text: "读取本机 Codex 额度，通过 iCloud 和推送服务同步。开发者服务保存快照与推送路由。")
-                    item("照片传输", icon: "camera.on.rectangle",
-                         text: "照片端到端加密，中转不保存照片。Mac 剪贴板和目标应用可能保留收到的图片。")
-                    item("账户与订阅", icon: "person.crop.circle",
-                         text: "服务保存账户标识、月用量及订阅状态，用于校验额度和权益。")
+                    item(String(localized: "额度同步"), icon: "gauge.with.dots.needle.67percent",
+                         text: String(localized: "读取本机 Codex 额度，通过 iCloud 和推送服务同步。开发者服务保存快照与推送路由。"))
+                    item(String(localized: "照片传输"), icon: "camera.on.rectangle",
+                         text: String(localized: "照片端到端加密，中转不保存照片。Mac 剪贴板和目标应用可能保留收到的图片。"))
+                    item(String(localized: "账户与订阅"), icon: "person.crop.circle",
+                         text: String(localized: "服务保存账户标识、月用量及订阅状态，用于校验额度和权益。"))
                     item("CloudSpace", icon: "icloud",
-                         text: "文件由你选择的工作区处理，访问密钥保存在本机钥匙串。")
+                         text: String(localized: "文件由你选择的工作区处理，访问密钥保存在本机钥匙串。"))
                 }
                 .padding(BuddyStyle.cardPadding)
                 .frame(maxWidth: .infinity, alignment: .leading)

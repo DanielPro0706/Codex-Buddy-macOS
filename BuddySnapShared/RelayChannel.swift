@@ -161,7 +161,7 @@ final class RelayChannel {
             receiveTask = Task { [weak self] in await self?.receiveLoop() }
             handshakeDeadline = Task { [weak self] in
                 do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return }
-                self?.close(reason: "连接中转服务器超时，请检查网络及服务器地址。")
+                self?.close(reason: String(localized: "连接中转服务器超时，请检查网络及服务器地址。"))
             }
             pingTask = Task { [weak self] in
                 while !Task.isCancelled {
@@ -195,10 +195,10 @@ final class RelayChannel {
         removeOutgoing(for: id)
         guard !closed, socket != nil else { return }
         do { try enqueueControl(action: "cancel", id: id) }
-        catch { close(reason: "无法取消中转等待，连接已关闭。") }
+        catch { close(reason: String(localized: "无法取消中转等待，连接已关闭。")) }
     }
 
-    func cancel() { close(reason: "连接已断开。") }
+    func cancel() { close(reason: String(localized: "连接已断开。")) }
 
     private func enqueue(_ message: URLSessionWebSocketTask.Message, byteCount: Int, transferID: UUID? = nil) throws {
         guard outgoing.count < 4, queuedBytes + byteCount <= WireFrame.maximumFrameLength + 28
@@ -253,8 +253,8 @@ final class RelayChannel {
                 _ = transferSlot.cancel()
                 removeOutgoing(for: id)
                 onTransferUnavailable?(state == "expired"
-                    ? "中转传输名额等待超时，照片已保留，请重试。"
-                    : "中转传输已取消，照片已保留，请重试。")
+                    ? String(localized: "中转传输名额等待超时，照片已保留，请重试。")
+                    : String(localized: "中转传输已取消，照片已保留，请重试。"))
             }
         default: throw RelayError.invalidMessage
         }
@@ -283,7 +283,7 @@ final class RelayChannel {
                     }
                     // Preserve a genuine receipt even if the release control cannot be queued.
                     onMessage?(decoded)
-                    if releaseFailed { close(reason: "照片回执已收到，正在重新连接中转。") }
+                    if releaseFailed { close(reason: String(localized: "照片回执已收到，正在重新连接中转。")) }
                 case .string(let text):
                     try receiveControl(text)
                 @unknown default: throw RelayError.invalidMessage
@@ -291,15 +291,15 @@ final class RelayChannel {
             } catch {
                 if !closed {
                     if socket.closeCode.rawValue == 4005 {
-                        close(reason: "本月额度已用完，可在设置中验证邀请码或开通 Buddy Pro。", authorizationRequired: true)
+                        close(reason: String(localized: "本月额度已用完，可在设置中验证邀请码或开通 Buddy Pro。"), authorizationRequired: true)
                     } else if socket.closeCode.rawValue == 4004 {
-                        close(reason: "此邀请码的流量额度已用完，请联系维护者调整额度。", authorizationRequired: true)
+                        close(reason: String(localized: "此邀请码的流量额度已用完，请联系维护者调整额度。"), authorizationRequired: true)
                     } else if socket.closeCode.rawValue == 4003 || (socket.response as? HTTPURLResponse)?.statusCode == 403 {
-                        close(reason: "中转授权不可用，请检查邀请码或联系维护者确认剩余额度。", authorizationRequired: true)
+                        close(reason: String(localized: "中转授权不可用，请检查邀请码或联系维护者确认剩余额度。"), authorizationRequired: true)
                     } else if socket.closeCode.rawValue == 4001 {
-                        close(reason: "连接已被另一台设备替换，请点“重新连接”后继续。", replaced: true)
+                        close(reason: String(localized: "连接已被另一台设备替换，请点“重新连接”后继续。"), replaced: true)
                     } else {
-                        close(reason: "中转连接已断开：\(error.localizedDescription)")
+                        close(reason: String(localized: "中转连接已断开：\(error.localizedDescription)"))
                     }
                 }
                 return
@@ -313,7 +313,7 @@ final class RelayChannel {
             let frame = outgoing.removeFirst()
             queuedBytes -= frame.byteCount
             do { try await socket?.send(frame.message) }
-            catch { close(reason: "照片发送失败：\(error.localizedDescription)"); return }
+            catch { close(reason: String(localized: "照片发送失败：\(error.localizedDescription)")); return }
         }
     }
 
@@ -324,14 +324,14 @@ final class RelayChannel {
         pingDeadline = Task { [weak self] in
             do { try await Task.sleep(nanoseconds: 10_000_000_000) } catch { return }
             guard self?.pendingPing == id else { return }
-            self?.close(reason: "中转连接无响应，请重新连接。")
+            self?.close(reason: String(localized: "中转连接无响应，请重新连接。"))
         }
         socket.sendPing { [weak self] error in
             Task { @MainActor [weak self] in
                 guard let self, !self.closed, self.pendingPing == id else { return }
                 self.pendingPing = nil
                 self.pingDeadline?.cancel()
-                if let error { self.close(reason: "中转连接已断开：\(error.localizedDescription)") }
+                if let error { self.close(reason: String(localized: "中转连接已断开：\(error.localizedDescription)")) }
             }
         }
     }

@@ -299,10 +299,10 @@ struct PairingDetailsView: View {
 
                 HStack {
                     Button("复制地址") {
-                        copy(connection.baseURL.absoluteString, field: "地址")
+                        copy(connection.baseURL.absoluteString, field: String(localized: "地址"))
                     }
                     Button("复制令牌") {
-                        copy(connection.accessToken, field: "令牌")
+                        copy(connection.accessToken, field: String(localized: "令牌"))
                     }
                     if let copiedField {
                         Text("已复制\(copiedField)")
@@ -501,10 +501,10 @@ private struct MacSnapInsertMenuStatus: View {
     }
 
     private var statusTitle: String {
-        if receiver.requiresInvitation { return "需要授权" }
-        if receiver.isListening { return "已连接" }
-        if receiver.isReceivingEnabled { return "等待连接" }
-        return "已暂停"
+        if receiver.requiresInvitation { return String(localized: "需要授权") }
+        if receiver.isListening { return String(localized: "已连接") }
+        if receiver.isReceivingEnabled { return String(localized: "等待连接") }
+        return String(localized: "已暂停")
     }
 
     private var statusColor: Color {

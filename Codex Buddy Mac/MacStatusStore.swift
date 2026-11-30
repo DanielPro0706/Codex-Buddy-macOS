@@ -8,7 +8,7 @@ final class MacStatusStore {
     private static let logger = Logger(subsystem: "com.danieldev.CodexBuddyNew", category: "refreshPolicy")
     var snapshot: CodexStatusSnapshot?
     var isRefreshing = false
-    var statusText = "等待读取"
+    var statusText = String(localized: "等待读取")
     var cloudStatus: CodexCloudSync.OperationStatus = .notChecked
 
     private var pollingTask: Task<Void, Never>?
@@ -56,7 +56,7 @@ final class MacStatusStore {
 
     func clearCodexFolderAuthorization() {
         CodexFolderAccess.clear()
-        statusText = "请重新选择 .codex 文件夹"
+        statusText = String(localized: "请重新选择 .codex 文件夹")
     }
 
     func start() {
@@ -155,14 +155,14 @@ final class MacStatusStore {
     func refresh() async {
         guard !isRefreshing else { return }
         isRefreshing = true
-        statusText = "正在读取 Codex"
+        statusText = String(localized: "正在读取 Codex")
         defer { isRefreshing = false }
 
         do {
             let newSnapshot = try await reader.read(keepingSessionAlive: refreshPolicy.phase == .normal)
             try Task.checkCancellation()
             guard snapshot.map({ newSnapshot.capturedAt >= $0.capturedAt }) ?? true else {
-                statusText = "读取到较旧记录，保留最新额度"
+                statusText = String(localized: "读取到较旧记录，保留最新额度")
                 return
             }
             let shouldPublishCloud = Self.shouldPublishCloud(
@@ -173,8 +173,8 @@ final class MacStatusStore {
             snapshot = newSnapshot
             CodexStatusCache.save(snapshot: newSnapshot)
             statusText = newSnapshot.source == .sessionLog
-                ? "已读取 Codex 日志记录"
-                : "读取成功"
+                ? String(localized: "已读取 Codex 日志记录")
+                : String(localized: "读取成功")
             if shouldPublishCloud {
                 lastCloudPublishedAt = .now
                 publishToCloud(newSnapshot)
@@ -247,7 +247,7 @@ final class MacStatusStore {
             try newServer.start()
             server = newServer
         } catch {
-            statusText = "无法启动同步服务：\(error.localizedDescription)"
+            statusText = String(localized: "无法启动同步服务：\(error.localizedDescription)")
         }
     }
 }

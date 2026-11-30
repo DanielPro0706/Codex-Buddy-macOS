@@ -52,7 +52,7 @@ final class SecureChannel {
                     self.onReady?()
                     self.receiveHeader()
                 case .failed(let error): self.close(reason: error.localizedDescription)
-                case .cancelled: self.close(reason: "连接已断开。")
+                case .cancelled: self.close(reason: String(localized: "连接已断开。"))
                 default: break
                 }
             }
@@ -70,7 +70,7 @@ final class SecureChannel {
         })
     }
 
-    func cancel() { close(reason: "连接已断开。") }
+    func cancel() { close(reason: String(localized: "连接已断开。")) }
 
     private func receiveHeader(prefix: Data = Data()) {
         guard !closed else { return }
@@ -80,13 +80,13 @@ final class SecureChannel {
                 guard let self, !self.closed else { return }
                 if let error { self.close(reason: error.localizedDescription); return }
                 guard let data, !data.isEmpty else {
-                    self.close(reason: complete ? "连接已断开。" : "收到的消息头不完整。")
+                    self.close(reason: complete ? String(localized: "连接已断开。") : String(localized: "收到的消息头不完整。"))
                     return
                 }
                 if prefix.isEmpty { self.armDeadline(seconds: 30) }
                 let header = prefix + data
                 guard header.count == 4 else {
-                    if complete { self.close(reason: "收到的消息头不完整。") }
+                    if complete { self.close(reason: String(localized: "收到的消息头不完整。")) }
                     else { self.receiveHeader(prefix: header) }
                     return
                 }
@@ -105,11 +105,11 @@ final class SecureChannel {
                 guard let self, !self.closed else { return }
                 self.deadline?.cancel()
                 if let error { self.close(reason: error.localizedDescription); return }
-                guard let data, data.count == length else { self.close(reason: "图片传输中断，请重新发送。"); return }
+                guard let data, data.count == length else { self.close(reason: String(localized: "图片传输中断，请重新发送。")); return }
                 do {
                     let message = try WireFrame.decode(payload: data)
                     self.onMessage?(message)
-                    if complete { self.close(reason: "连接已断开。") }
+                    if complete { self.close(reason: String(localized: "连接已断开。")) }
                     else { self.receiveHeader() }
                 } catch { self.close(reason: error.localizedDescription) }
             }

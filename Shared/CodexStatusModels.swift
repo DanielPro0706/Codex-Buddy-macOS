@@ -15,9 +15,9 @@ nonisolated enum CodexWindowKind: String, Codable, CaseIterable, Sendable {
 
     var title: String {
         switch self {
-        case .fiveHour: "5 小时"
-        case .weekly: "每周"
-        case .other: "额度"
+        case .fiveHour: String(localized: "5 小时")
+        case .weekly: String(localized: "每周")
+        case .other: String(localized: "额度")
         }
     }
 }
@@ -79,7 +79,6 @@ nonisolated enum CodexResetExpirationFormat {
             .dateTime
                 .month(.defaultDigits)
                 .day()
-                .locale(Locale(identifier: "zh_CN"))
         )
     }
 }
@@ -92,12 +91,12 @@ nonisolated enum CodexRecoveryFormat {
         let minutes = totalMinutes % 60
 
         if days > 0 {
-            return "\(days)天\(hours)小时\(minutes)分钟"
+            return String(localized: "\(days)天\(hours)小时\(minutes)分钟")
         }
         if hours > 0 {
-            return "\(hours)小时\(minutes)分钟"
+            return String(localized: "\(hours)小时\(minutes)分钟")
         }
-        return "\(minutes)分钟"
+        return String(localized: "\(minutes)分钟")
     }
 
     static func date(_ date: Date) -> String {
@@ -107,7 +106,6 @@ nonisolated enum CodexRecoveryFormat {
                 .day()
                 .hour()
                 .minute()
-                .locale(Locale(identifier: "zh_CN"))
         )
     }
 }

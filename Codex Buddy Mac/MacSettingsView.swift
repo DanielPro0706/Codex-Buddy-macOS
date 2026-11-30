@@ -62,7 +62,7 @@ struct MacSettingsView: View {
     }
 
     private var menuBarCard: some View {
-        MacSettingsCard("菜单栏", systemImage: "menubar.rectangle") {
+        MacSettingsCard(String(localized: "菜单栏"), systemImage: "menubar.rectangle") {
             HStack(spacing: 18) {
                 Text("额度样式")
                 Spacer(minLength: 0)
@@ -80,7 +80,7 @@ struct MacSettingsView: View {
 
     private var snapInsertCard: some View {
         MacSettingsCard("SnapInsert", systemImage: "camera.on.rectangle") {
-            switchRow("接收照片", isOn: Binding(
+            switchRow(String(localized: "接收照片"), isOn: Binding(
                 get: { snapReceiver.isReceivingEnabled },
                 set: { enabled in
                     if enabled != snapReceiver.isReceivingEnabled {
@@ -89,9 +89,9 @@ struct MacSettingsView: View {
                 }
             ))
             Divider()
-            switchRow("自动粘贴", isOn: $snapReceiver.automaticallyPaste)
+            switchRow(String(localized: "自动粘贴"), isOn: $snapReceiver.automaticallyPaste)
             Divider()
-            valueRow("辅助功能", value: snapReceiver.accessibilityGranted ? "已授权" : "未授权")
+            valueRow(String(localized: "辅助功能"), value: snapReceiver.accessibilityGranted ? String(localized: "已授权") : String(localized: "未授权"))
             if !snapReceiver.accessibilityGranted {
                 Button("打开辅助功能设置") { snapReceiver.requestAccessibility() }
                     .buddySecondaryButtonStyle()
@@ -121,8 +121,8 @@ struct MacSettingsView: View {
     }
 
     private var dataAccessCard: some View {
-        MacSettingsCard("Codex 数据访问", systemImage: "folder") {
-            valueRow("已授权文件夹", value: store.authorizedCodexFolderPath ?? "尚未选择")
+        MacSettingsCard(String(localized: "Codex 数据访问"), systemImage: "folder") {
+            valueRow(String(localized: "已授权文件夹"), value: store.authorizedCodexFolderPath ?? String(localized: "尚未选择"))
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 12) {
                     folderButtons
@@ -152,15 +152,15 @@ struct MacSettingsView: View {
     }
 
     private var cloudCard: some View {
-        MacSettingsCard("iCloud 同步", systemImage: "icloud") {
+        MacSettingsCard(String(localized: "iCloud 同步"), systemImage: "icloud") {
             CodexCloudStatusView(status: store.cloudStatus)
                 .padding(.horizontal, -16)
         }
     }
 
     private var updateCard: some View {
-        MacSettingsCard("软件更新", systemImage: "arrow.triangle.2.circlepath") {
-            valueRow("当前版本", value: updateChecker.installedVersionDescription)
+        MacSettingsCard(String(localized: "软件更新"), systemImage: "arrow.triangle.2.circlepath") {
+            valueRow(String(localized: "当前版本"), value: updateChecker.installedVersionDescription)
             Divider()
             if updateChecker.usesMacAppStoreUpdates {
                 Text("通过 Mac App Store 更新。")
@@ -172,7 +172,7 @@ struct MacSettingsView: View {
     }
 
     private var aboutCard: some View {
-        MacSettingsCard("关于", systemImage: "info.circle") {
+        MacSettingsCard(String(localized: "关于"), systemImage: "info.circle") {
             Button { showingPrivacy = true } label: {
                 Label("隐私政策", systemImage: "hand.raised")
             }

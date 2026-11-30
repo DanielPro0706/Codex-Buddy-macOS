@@ -25,7 +25,7 @@ final class MacUpdateChecker {
     var installedVersionDescription: String {
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—"
         let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "—"
-        return "版本 \(version)（\(build)）"
+        return String(localized: "版本 \(version)（\(build)）")
     }
 
     func startAutomaticCheck() {
@@ -156,9 +156,9 @@ private enum UpdateError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .releaseUnavailable:
-            "暂时无法获取更新信息。"
+            String(localized: "暂时无法获取更新信息。")
         case .dmgMissing:
-            "最新版本尚未提供 macOS DMG。"
+            String(localized: "最新版本尚未提供 macOS DMG。")
         }
     }
 }

@@ -342,7 +342,7 @@ struct CodexSnapshotHeader: View {
                     #else
                     .font(.title2.bold())
                     #endif
-                Text(planName?.uppercased() ?? "等待数据")
+                Text(planName?.uppercased() ?? String(localized: "等待数据"))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
             }

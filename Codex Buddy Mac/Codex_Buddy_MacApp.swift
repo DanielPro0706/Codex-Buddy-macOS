@@ -23,8 +23,8 @@ enum MenuBarDisplayStyle: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .progressBar: "进度条"
-        case .rings: "圆环"
+        case .progressBar: String(localized: "进度条")
+        case .rings: String(localized: "圆环")
         }
     }
 }
@@ -96,9 +96,9 @@ struct MenuBarStatusLabel: View {
 
     private var accessibilityText: String {
         let windows = store.snapshot?.windows ?? []
-        guard !windows.isEmpty else { return "Codex 暂无额度" }
+        guard !windows.isEmpty else { return String(localized: "Codex 暂无额度") }
         return windows.prefix(2)
-            .map { "\($0.kind.shortLabel) 剩余百分之 \($0.remainingPercent)" }
+            .map { String(localized: "\($0.kind.shortLabel) 剩余百分之 \($0.remainingPercent)") }
             .joined(separator: "，")
     }
 }

@@ -13,12 +13,12 @@ enum LocalCodexStatusError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .executableNotFound: "未找到 Codex 可执行文件"
-        case .serviceEnded: "Codex 本地服务已结束"
-        case .invalidResponse: "Codex 返回的状态格式无法识别"
-        case .timeout: "读取 Codex 状态超时"
-        case .noCachedStatus: "本机暂时没有可用的 Codex 状态记录"
-        case .codexFolderAuthorizationRequired: "请先在设置中选择 .codex 文件夹"
+        case .executableNotFound: String(localized: "未找到 Codex 可执行文件")
+        case .serviceEnded: String(localized: "Codex 本地服务已结束")
+        case .invalidResponse: String(localized: "Codex 返回的状态格式无法识别")
+        case .timeout: String(localized: "读取 Codex 状态超时")
+        case .noCachedStatus: String(localized: "本机暂时没有可用的 Codex 状态记录")
+        case .codexFolderAuthorizationRequired: String(localized: "请先在设置中选择 .codex 文件夹")
         }
     }
 }
@@ -155,9 +155,9 @@ enum CodexFolderAccess {
     @MainActor
     static func chooseFolder() -> Bool {
         let panel = NSOpenPanel()
-        panel.title = "选择 Codex 数据文件夹"
-        panel.message = "请选择你的 .codex 文件夹，或直接选择其中的 sessions 文件夹。"
-        panel.prompt = "授权读取"
+        panel.title = String(localized: "选择 Codex 数据文件夹")
+        panel.message = String(localized: "请选择你的 .codex 文件夹，或直接选择其中的 sessions 文件夹。")
+        panel.prompt = String(localized: "授权读取")
         panel.canChooseDirectories = true
         panel.canChooseFiles = false
         panel.allowsMultipleSelection = false

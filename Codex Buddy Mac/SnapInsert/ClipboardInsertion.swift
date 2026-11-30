@@ -18,9 +18,9 @@ nonisolated enum PhotoPreparationError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .invalidImage: "收到的文件不是有效的 JPEG 照片。"
-        case .excessiveSize: "照片过大，请在 iPhone 上重新拍摄。"
-        case .encodingFailed: "无法准备照片，请重新拍摄。"
+        case .invalidImage: String(localized: "收到的文件不是有效的 JPEG 照片。")
+        case .excessiveSize: String(localized: "照片过大，请在 iPhone 上重新拍摄。")
+        case .encodingFailed: String(localized: "无法准备照片，请重新拍摄。")
         }
     }
 }
@@ -101,45 +101,45 @@ enum ClipboardInsertion {
         // Never activate another app: the recipient is the app focused when this photo is ready.
         let target = NSWorkspace.shared.frontmostApplication
         guard copy(photo) else {
-            return Result(status: "error", detail: "Mac 剪贴板暂不可用，请重试。")
+            return Result(status: "error", detail: String(localized: "Mac 剪贴板暂不可用，请重试。"))
         }
         let photoChangeCount = NSPasteboard.general.changeCount
         guard automaticallyPaste else {
-            return Result(status: "clipboard", detail: "照片已复制到 Mac，在需要的位置按 ⌘V。")
+            return Result(status: "clipboard", detail: String(localized: "照片已复制到 Mac，在需要的位置按 ⌘V。"))
         }
         guard AXIsProcessTrusted(), CGPreflightPostEventAccess() else {
-            return Result(status: "clipboard", detail: "照片已复制。请在 Mac 开启辅助功能权限，或按 ⌘V 粘贴。")
+            return Result(status: "clipboard", detail: String(localized: "照片已复制。请在 Mac 开启辅助功能权限，或按 ⌘V 粘贴。"))
         }
         guard sessionAvailable, isConsoleSessionActive(), !IsSecureEventInputEnabled() else {
-            return Result(status: "clipboard", detail: "Mac 当前无法安全接收粘贴，解锁后在目标位置按 ⌘V。")
+            return Result(status: "clipboard", detail: String(localized: "Mac 当前无法安全接收粘贴，解锁后在目标位置按 ⌘V。"))
         }
         guard let target, target.isActive, !target.isTerminated,
               target.processIdentifier != ProcessInfo.processInfo.processIdentifier,
               target.bundleIdentifier != "com.apple.loginwindow",
               let focusedElement = verifiedFocusedElement(for: target.processIdentifier) else {
-            return Result(status: "clipboard", detail: "照片已复制。请在 Mac 的目标编辑位置按 ⌘V。")
+            return Result(status: "clipboard", detail: String(localized: "照片已复制。请在 Mac 的目标编辑位置按 ⌘V。"))
         }
         var subrole: CFTypeRef?
         if AXUIElementCopyAttributeValue(focusedElement, kAXSubroleAttribute as CFString, &subrole) == .success,
            let subrole = subrole as? String, subrole == kAXSecureTextFieldSubrole as String {
-            return Result(status: "clipboard", detail: "照片已复制，未向密码输入框粘贴。")
+            return Result(status: "clipboard", detail: String(localized: "照片已复制，未向密码输入框粘贴。"))
         }
         guard NSWorkspace.shared.frontmostApplication?.processIdentifier == target.processIdentifier,
               let source = CGEventSource(stateID: .combinedSessionState),
               let down = CGEvent(keyboardEventSource: source, virtualKey: 9, keyDown: true),
               let up = CGEvent(keyboardEventSource: source, virtualKey: 9, keyDown: false) else {
-            return Result(status: "clipboard", detail: "照片已复制。编辑位置发生变化，请按 ⌘V 粘贴。")
+            return Result(status: "clipboard", detail: String(localized: "照片已复制。编辑位置发生变化，请按 ⌘V 粘贴。"))
         }
         guard NSPasteboard.general.changeCount == photoChangeCount else {
-            return Result(status: "error", detail: "Mac 剪贴板已变化，未发送粘贴指令。请重新发送，或在 Mac 重新复制照片。")
+            return Result(status: "error", detail: String(localized: "Mac 剪贴板已变化，未发送粘贴指令。请重新发送，或在 Mac 重新复制照片。"))
         }
         down.flags = .maskCommand
         up.flags = .maskCommand
         down.setIntegerValueField(.keyboardEventAutorepeat, value: 0)
         down.postToPid(target.processIdentifier)
         up.postToPid(target.processIdentifier)
-        let name = target.localizedName ?? "目标应用"
-        return Result(status: "pasted", detail: "已向\(name)发送粘贴指令。若未出现图片，请确认此位置支持图片后按 ⌘V。")
+        let name = target.localizedName ?? String(localized: "目标应用")
+        return Result(status: "pasted", detail: String(localized: "已向\(name)发送粘贴指令。若未出现图片，请确认此位置支持图片后按 ⌘V。"))
     }
 
     private static func isConsoleSessionActive() -> Bool {

@@ -10,14 +10,14 @@ struct MacPrivacyView: View {
                 .foregroundStyle(.primary)
                 .accessibilityAddTraits(.isHeader)
             VStack(alignment: .leading, spacing: 14) {
-                summary("额度同步", icon: "gauge.with.dots.needle.67percent",
-                        text: "本机保存最近额度；iCloud 与推送服务保存最新快照，推送服务另存设备推送路由。")
+                summary(String(localized: "额度同步"), icon: "gauge.with.dots.needle.67percent",
+                        text: String(localized: "本机保存最近额度；iCloud 与推送服务保存最新快照，推送服务另存设备推送路由。"))
                 Divider().padding(.leading, 32)
-                summary("照片传输", icon: "camera.on.rectangle",
-                        text: "照片端到端加密；中转仅在内存转发密文，不写入磁盘。Mac 剪贴板和目标应用可能保留图片。")
+                summary(String(localized: "照片传输"), icon: "camera.on.rectangle",
+                        text: String(localized: "照片端到端加密；中转仅在内存转发密文，不写入磁盘。Mac 剪贴板和目标应用可能保留图片。"))
                 Divider().padding(.leading, 32)
-                summary("账户与订阅", icon: "person.crop.circle",
-                        text: "服务端保存账户摘要、月用量和订阅关联记录，用于校验额度与权益。授权和订阅请在 iPhone 设置中管理。")
+                summary(String(localized: "账户与订阅"), icon: "person.crop.circle",
+                        text: String(localized: "服务端保存账户摘要、月用量和订阅关联记录，用于校验额度与权益。授权和订阅请在 iPhone 设置中管理。"))
             }
             .padding(BuddyStyle.cardPadding)
             .frame(maxWidth: .infinity, alignment: .leading)

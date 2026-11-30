@@ -13,10 +13,10 @@ nonisolated enum RelayError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .invalidEndpoint: return "请输入中转服务器的 HTTPS 地址，例如 https://relay.example.com，不要附带路径、查询或账户信息。"
-        case .invalidKey: return "配对密钥无效，请重新扫描 Mac 的配对二维码。"
-        case .invalidMessage: return "消息验证失败，请重新配对。"
-        case .queueFull: return "上一张照片仍在发送，请稍后重试。"
+        case .invalidEndpoint: return String(localized: "请输入中转服务器的 HTTPS 地址，例如 https://relay.example.com，不要附带路径、查询或账户信息。")
+        case .invalidKey: return String(localized: "配对密钥无效，请重新扫描 Mac 的配对二维码。")
+        case .invalidMessage: return String(localized: "消息验证失败，请重新配对。")
+        case .queueFull: return String(localized: "上一张照片仍在发送，请稍后重试。")
         }
     }
 }
@@ -81,10 +81,10 @@ nonisolated enum RelayInvitationError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .invalidCode: return "邀请码无效或已撤销，请向维护者获取有效邀请码。"
-        case .alreadyUsed: return "群组配对名额已满，或此配对已有其他授权。请联系维护者确认。"
-        case .rateLimited: return "尝试次数过多，请稍后再试。"
-        case .unavailable: return "暂时无法激活中转，请检查网络并稍后重试。"
+        case .invalidCode: return String(localized: "邀请码无效或已撤销，请向维护者获取有效邀请码。")
+        case .alreadyUsed: return String(localized: "群组配对名额已满，或此配对已有其他授权。请联系维护者确认。")
+        case .rateLimited: return String(localized: "尝试次数过多，请稍后再试。")
+        case .unavailable: return String(localized: "暂时无法激活中转，请检查网络并稍后重试。")
         }
     }
 }

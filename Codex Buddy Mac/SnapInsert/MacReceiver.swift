@@ -9,11 +9,11 @@ final class MacReceiver {
     private(set) var isListening = false
     private(set) var isReceivingEnabled = false
     private(set) var connectionCount = 0
-    private(set) var status = "正在启动…"
+    private(set) var status = String(localized: "正在启动…")
     private(set) var lastReceipt: String?
     private(set) var latestPreview: NSImage?
     private(set) var qrImage: NSImage?
-    private(set) var computerName = "这台 Mac"
+    private(set) var computerName = String(localized: "这台 Mac")
     private(set) var accessibilityGranted = AXIsProcessTrusted()
     private(set) var requiresInvitation = false
     private(set) var isRedeemingInvitation = false
@@ -61,13 +61,13 @@ final class MacReceiver {
         let channelID = UUID()
         let channel = RelayChannel(pairing: identity, role: .mac)
         channels[channelID] = channel
-        status = "正在连接阿里云加密中转…"
+        status = String(localized: "正在连接阿里云加密中转…")
         channel.onReady = { [weak self] in
             guard let self, self.generation == expectedGeneration, self.channels[channelID] != nil else { return }
             self.isListening = true
             self.requiresInvitation = false
             self.connectionCount = 1
-            self.status = "iPhone 已连接，可以拍照"
+            self.status = String(localized: "iPhone 已连接，可以拍照")
         }
         channel.onPeerUnavailable = { [weak self] in
             guard let self, self.generation == expectedGeneration else { return }
@@ -75,26 +75,26 @@ final class MacReceiver {
             self.requiresInvitation = false
             self.isListening = false
             self.connectionCount = 0
-            self.status = "中转已连接，等待 iPhone 上线"
+            self.status = String(localized: "中转已连接，等待 iPhone 上线")
         }
         channel.onMessage = { [weak self] message in self?.receive(message, from: channelID) }
         channel.onClose = { [weak self] reason in
             guard let self, self.generation == expectedGeneration else { return }
             self.removeChannel(channelID)
             self.isListening = false
-            self.status = "连接中断，正在重连…"
+            self.status = String(localized: "连接中断，正在重连…")
         }
         channel.onReplaced = { [weak self] in
             guard let self, self.generation == expectedGeneration else { return }
             self.stop()
-            self.status = "已由另一台 Mac 接替，点击开始接收可重新连接"
+            self.status = String(localized: "已由另一台 Mac 接替，点击开始接收可重新连接")
         }
         channel.onAuthorizationRequired = { [weak self] reason in
             guard let self, self.generation == expectedGeneration else { return }
             self.removeChannel(channelID)
             self.isListening = false
             self.requiresInvitation = true
-            self.status = "请在 iPhone 的 SnapInsert 设置确认账户额度或邀请码"
+            self.status = String(localized: "请在 iPhone 的 SnapInsert 设置确认账户额度或邀请码")
             self.invitationStatus = reason
         }
         channel.start()
@@ -113,7 +113,7 @@ final class MacReceiver {
         isListening = false
         isReceivingEnabled = false
         connectionCount = 0
-        status = "已暂停接收"
+        status = String(localized: "已暂停接收")
     }
 
     func toggleReceiving() {
@@ -138,10 +138,10 @@ final class MacReceiver {
             processed.removeAll()
             processedOrder.removeAll()
             qrImage = makeQRCode(newIdentity.urlString)
-            lastReceipt = "旧设备已解除配对，请用 iPhone 扫描新二维码。"
+            lastReceipt = String(localized: "旧设备已解除配对，请用 iPhone 扫描新二维码。")
             start()
         } catch {
-            lastReceipt = "未能重置配对：\(error.localizedDescription)"
+            lastReceipt = String(localized: "未能重置配对：\(error.localizedDescription)")
         }
     }
 
@@ -153,7 +153,7 @@ final class MacReceiver {
             let request = try RelayInvitation.request(code: code, pairing: identity)
             stop()
             let expectedGeneration = generation
-            invitationStatus = "正在激活中转服务…"
+            invitationStatus = String(localized: "正在激活中转服务…")
             let configuration = URLSessionConfiguration.ephemeral
             configuration.urlCache = nil
             configuration.httpCookieStorage = nil
@@ -164,7 +164,7 @@ final class MacReceiver {
             try RelayInvitation.validateResponse(data: data, response: response)
             guard generation == expectedGeneration else { return false }
             requiresInvitation = false
-            invitationStatus = "此配对已激活。请在 iPhone 扫描配对码。"
+            invitationStatus = String(localized: "此配对已激活。请在 iPhone 扫描配对码。")
             start()
             return true
         } catch {
@@ -195,8 +195,8 @@ final class MacReceiver {
     func copyLatest() {
         guard let latestPhoto else { return }
         lastReceipt = ClipboardInsertion.copy(latestPhoto)
-            ? "照片已重新复制，在目标位置按 ⌘V。"
-            : "无法写入剪贴板，请稍后再试。"
+            ? String(localized: "照片已重新复制，在目标位置按 ⌘V。")
+            : String(localized: "无法写入剪贴板，请稍后再试。")
     }
 
     private func loadIdentityAndStart() {
@@ -204,7 +204,7 @@ final class MacReceiver {
             if let existing = try PairingStore.load(account: keychainAccount) {
                 identity = existing
             } else {
-                let name = Host.current().localizedName ?? "我的 Mac"
+                let name = Host.current().localizedName ?? String(localized: "我的 Mac")
                 let created = try PairingInfo.create(name: name)
                 try PairingStore.save(created, account: keychainAccount)
                 identity = created
@@ -216,7 +216,7 @@ final class MacReceiver {
             }
             start()
         } catch {
-            status = "无法读取钥匙串：\(error.localizedDescription)"
+            status = String(localized: "无法读取钥匙串：\(error.localizedDescription)")
         }
     }
 
@@ -227,14 +227,14 @@ final class MacReceiver {
         acceptedAt[id] = nil
         readyChannels.remove(id)
         connectionCount = readyChannels.count
-        if isListening, connectionCount == 0 { status = "等待 iPhone 连接" }
+        if isListening, connectionCount == 0 { status = String(localized: "等待 iPhone 连接") }
     }
 
     private func receive(_ message: WireMessage, from channelID: UUID) {
         guard channels[channelID] != nil else { return }
         activity[channelID] = Date()
         guard let attempt = message.attempt else {
-            send(.receipt(id: message.id, status: "rejected", detail: "请更新 iPhone 上的 SnapInsert，再重新发送。"), to: channelID)
+            send(.receipt(id: message.id, status: "rejected", detail: String(localized: "请更新 iPhone 上的 SnapInsert，再重新发送。")), to: channelID)
             return
         }
         if message.kind == .photoRequest {
@@ -252,7 +252,7 @@ final class MacReceiver {
         }
         guard let jpeg = message.jpeg, photoAuthorization.consume(message) else { return }
         guard processing.count < 2 else {
-            send(.receipt(id: message.id, status: "rejected", detail: "正在处理照片，请稍候再试。", attempt: attempt),
+            send(.receipt(id: message.id, status: "rejected", detail: String(localized: "正在处理照片，请稍候再试。"), attempt: attempt),
                  to: channelID)
             return
         }
@@ -322,8 +322,8 @@ final class MacReceiver {
         for receipt in receipts.suffix(256) {
             guard receipt.status == "pasted" || receipt.status == "clipboard" else { continue }
             let detail = receipt.status == "pasted"
-                ? "这张照片此前已处理，不会重复发送粘贴指令。请在 Mac 的目标应用中确认。"
-                : "这张照片此前已复制到 Mac。请确认当前剪贴板，再在目标位置手动粘贴。"
+                ? String(localized: "这张照片此前已处理，不会重复发送粘贴指令。请在 Mac 的目标应用中确认。")
+                : String(localized: "这张照片此前已复制到 Mac。请确认当前剪贴板，再在目标位置手动粘贴。")
             processed[receipt.id] = .receipt(id: receipt.id, status: receipt.status, detail: detail)
             processedOrder.append(receipt.id)
         }

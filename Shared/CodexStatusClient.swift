@@ -136,9 +136,9 @@ nonisolated enum CodexStatusClient {
 
         var errorDescription: String? {
             switch self {
-            case .invalidResponse: "Mac 返回了无法识别的数据"
-            case .unauthorized: "访问令牌不正确"
-            case let .server(code): "Mac 同步服务暂时不可用（\(code)）"
+            case .invalidResponse: String(localized: "Mac 返回了无法识别的数据")
+            case .unauthorized: String(localized: "访问令牌不正确")
+            case let .server(code): String(localized: "Mac 同步服务暂时不可用（\(code)）")
             }
         }
     }

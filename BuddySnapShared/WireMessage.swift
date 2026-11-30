@@ -8,10 +8,10 @@ nonisolated enum WireError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .invalidLength: return "图片或消息超过允许大小。"
-        case .invalidMessage: return "收到的消息格式无效。"
-        case .notReady: return "Mac 尚未连接，请稍后重试。"
-        case .timeout: return "连接超时，请检查两台设备的网络。"
+        case .invalidLength: return String(localized: "图片或消息超过允许大小。")
+        case .invalidMessage: return String(localized: "收到的消息格式无效。")
+        case .notReady: return String(localized: "Mac 尚未连接，请稍后重试。")
+        case .timeout: return String(localized: "连接超时，请检查两台设备的网络。")
         }
     }
 }
