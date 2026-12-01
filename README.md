@@ -1,5 +1,7 @@
 # Codex Buddy
 
+**简体中文** | [English](README.en.md)
+
 Codex Buddy 的 iOS 版设有 Limits、SnapInsert、CloudSpace 和设置四个 Tab，功能设置集中在独立的设置页；macOS 主窗口侧栏包含 Limits、SnapInsert、连接和设置四项，Limits 直接展示额度状态。
 
 | 功能 | 平台 | 用途 |
