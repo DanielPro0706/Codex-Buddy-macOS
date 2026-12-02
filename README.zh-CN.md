@@ -20,7 +20,7 @@ Codex Buddy 的 iOS 版设有 Limits、SnapInsert、CloudSpace 和设置四个 T
 
 ## SnapInsert 账户与购买
 
-iOS 使用 Apple 签名的 AppTransaction 授权，服务端按运行环境与 `appTransactionID` 的摘要关联账户。免费额度为每个经 Apple 验证的 App Store 账户每个北京时间自然月 100 张。已验证邀请码或有效月订阅提供不限张数的权益，仍受共享中转容量和排队限制。App Store 购买账户可能与 iCloud 登录账户不同。
+iOS 使用 Apple 签名的 AppTransaction 授权，服务端按运行环境与 `appTransactionID` 的摘要关联账户。免费额度为每个经 Apple 验证的 App Store 账户每个北京时间自然月 100 张。有效的 Buddy Pro 月订阅为经 Apple 验证的账户提供不限张数的权益。App Store 分发的 iOS 版本不提供邀请码兑换；邀请码仅保留在既有、未绑定 Apple 账户的 legacy 非商店链路中，兑换邀请码或历史邀请授权均不能为已绑定 Apple 账户的房间解锁无限张数权益。所有传输仍受共享中转容量和排队限制。App Store 购买账户可能与 iCloud 登录账户不同。
 
 月订阅名称为 **Buddy Pro**，中国大陆定价为 **¥1.50/月**；其他地区以 App Store 显示为准。订阅产品标识为 `com.danieldev.CodexBuddyNew.snapinsert.monthly`。实际价格以 Apple 购买界面为准；App Store Connect 产品、签名校验、生产订阅服务器通知及服务端部署需配套完成，单独编译源码不会创建或上架订阅产品。付款由 Apple 处理，应用提供恢复购买；取消自动续订须在 Apple 订阅管理中完成。
 
